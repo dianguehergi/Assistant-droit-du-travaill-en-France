@@ -1,0 +1,117 @@
+{
+  "brand_name": "WorkLaw AI",
+  "theme": "Sober, Institutional, Modern Legal-Tech",
+  "context": "Dashboard & Data-Heavy App (Legal Information and RAG Chat)",
+  "typography": {
+    "headings": {
+      "family": "Cormorant Garamond, serif",
+      "weights": ["400", "600", "700"],
+      "description": "Used for authoritative, institutional legal headers. Represents trust and official French documentation.",
+      "tracking": "tracking-tight for large sizes"
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "description": "Sterile, highly legible sans for dense legal text and conversational chat. Replaces default Inter."
+    },
+    "mono": {
+      "family": "IBM Plex Mono, monospace",
+      "weights": ["400", "500"],
+      "description": "Used for precise citations, article references, and metadata."
+    }
+  },
+  "colors": {
+    "archetype": "Swiss & High-Contrast (Institutional French adaptation)",
+    "palette": {
+      "primary": "#0A192F",
+      "primary_hover": "#112240",
+      "secondary": "#C8102E",
+      "background_light": "#F8F9FA",
+      "surface_light": "#FFFFFF",
+      "text_primary": "#0A192F",
+      "text_secondary": "#495057",
+      "border": "#E2E8F0",
+      "citation_bg": "#EDF2F7",
+      "citation_text": "#2C5282"
+    },
+    "description": "Deep Navy for authority (Primary), Stark White for clarity. Subtle Red accent (#C8102E) used sparingly for key action buttons. No full-screen gradients. Pure function. Tinted greys only."
+  },
+  "visual_enhancers": {
+    "surfaces": "Flat Solid surfaces with 1px subtle borders (border-border). NO Glassmorphism (disrupts legibility of dense legal text). Ensure high contrast.",
+    "shadows": "Minimalist. Ambient shadows only on hover (shadow-sm). Default states are flat and cardless where possible.",
+    "radius": "Sharp edges or max rounded-sm (2-4px). Avoid heavy border-radius to maintain the 'legal document' serious aesthetic.",
+    "textures": "Subtle noise on the login background. Otherwise, high contrast plain colors for ultimate readability."
+  },
+  "component_paths": [
+    "/app/frontend/src/components/ui/button.js",
+    "/app/frontend/src/components/ui/input.js",
+    "/app/frontend/src/components/ui/card.js",
+    "/app/frontend/src/components/ui/scroll-area.js",
+    "/app/frontend/src/components/ui/separator.js",
+    "/app/frontend/src/components/ui/badge.js",
+    "/app/frontend/src/components/ui/dialog.js"
+  ],
+  "grids_and_layouts": {
+    "spacing_system": "Generous Spacing (Tailwind Scale). Use p-6, p-8, p-12. Dense spacing inside document viewers, but high breathing room around chat modules.",
+    "dashboard_grid": "High Density Grid (Mode B). grid-cols-1 lg:grid-cols-12. Sidebar (col-span-3), Main Chat (col-span-5), Document Viewer (col-span-4).",
+    "document_view": "Two-pane split layout: Conversational AI on the left, Document/Citation Viewer on the right.",
+    "alignment": "Left-align all legal text and chat responses for maximum readability. Center-align only the login container."
+  },
+  "motion": {
+    "transitions": "Micro-interactions only. transition-colors duration-200 on buttons. NO universal 'transition-all'.",
+    "chat_streaming": "Staggered fade-in for chat messages. Fluid type reveal for AI streaming.",
+    "hover_states": "Buttons and links MUST explicitly change color on hover (e.g., hover:bg-primary-hover hover:text-white)."
+  },
+  "accessibility": {
+    "contrast": "Strict APCA/WCAG AA compliance. Dark text on light backgrounds. Never use gray-on-gray.",
+    "testing_attributes": "CRITICAL: All interactive and key informational elements MUST include data-testid attributes (e.g., data-testid='chat-submit-button', data-testid='citation-link').",
+    "focus": "Clear focus rings on all inputs and citations (focus:ring-2).",
+    "motion": "Respect prefers-reduced-motion. Add aria-hidden='true' to decorative icons."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "login_background",
+        "url": "https://images.unsplash.com/photo-1460574283810-2aab119d8511?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGxlZ2FsJTIwYXJjaGl0ZWN0dXJlJTIwY2xlYW58ZW58MHx8fHwxNzg0ODAxMzE0fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract architecture representing structure and law. Use with a heavy overlay (e.g., bg-primary/90 or bg-black/60) as login page background to ensure form legibility."
+      },
+      {
+        "category": "empty_state_documents",
+        "url": "https://images.unsplash.com/photo-1775163024488-e88e4a71179f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBkZXNrJTIwbGVnYWwlMjBkb2N1bWVudHN8ZW58MHx8fHwxNzg0ODAxMzE0fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professionals reviewing legal documents. Use for 'No documents uploaded yet' empty state in the dashboard library."
+      }
+    ],
+    "icons": "lucide-react for sharp, professional, scalable UI adornments."
+  },
+  "3d_libraries": {
+    "decision": "Not required for Legal SaaS. Focus entirely on 2D typography, clear grids, and data clarity rather than 3D immersion."
+  },
+  "instructions_to_main_agent": [
+    "Use Shadcn UI components for all functional parts (inputs, buttons, cards, scroll-area). Keep it simple, sharp, and cardless where possible.",
+    "Build a conversational RAG interface with a split layout: Chat on the left/center, Document view on the right.",
+    "Citations MUST be highly visible (e.g., as interactive Badges or highlighted spans) that open the respective document in the side viewer.",
+    "Implement a robust Sidebar for conversation history.",
+    "CRITICAL: Generate standard React .js files, NOT .tsx files.",
+    "CRITICAL: NO transparent backgrounds for headers, dropdowns, or overlays to preserve legibility of dense text underneath.",
+    "Theme: Prioritize Light theme as it is better for reading dense legal texts. Optionally provide a Dark mode toggle."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) ONLY IF there is no dense text underneath (Otherwise use solid backgrounds as per specific instructions).",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons. Use proper icon libraries.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create new components that match the style and conventions of existing components when needed.",
+    "Examine existing components to understand the project's component patterns before creating new ones.",
+    "Use `sonner` for toasts. Sonner component are located in `/app/src/components/ui/sonner.js`."
+  ]
+}

@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Env files (contain secrets) - example provided instead
+.env
+backend/.env
+frontend/.env
+
+# Build
+frontend/build/
+frontend/.cache/
+dist/
+
+# ChromaDB local vector store (regenerated from MongoDB on startup)
+backend/chroma_db/
+
+# Logs
+*.log
+yarn-error.log
+npm-debug.log*
+
+# Test artifacts
+.pytest_cache/
+test_reports/
+tests/__pycache__/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
+
+# Export/source artifacts not intended for publication
+.gitconfig
+memory/test_credentials.md
+worklaw-ai.zip
